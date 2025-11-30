@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useFlashMessage } from "../utils/useFlashMessage.jsx";
 import { Link, useNavigate } from "react-router-dom";
+import API_URL from "../config.js";
 
 const SignUpPage = () => {
   const { showFlash } = useFlashMessage();
@@ -25,7 +26,7 @@ const SignUpPage = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/signup", {
+      const response = await fetch(`${API_URL}/api/auth/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useFlashMessage } from "../utils/useFlashMessage.jsx";
+import API_URL from "../config.js";
 
 const AdminDashboard = () => {
     const { showFlash } = useFlashMessage();
@@ -26,7 +27,7 @@ const AdminDashboard = () => {
 
     const fetchUsers = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/users", {
+            const res = await fetch(`${API_URL}/api/users`, {
                 headers: { "x-auth-token": token },
             });
             const data = await res.json();
@@ -47,7 +48,7 @@ const AdminDashboard = () => {
 
     const fetchCourses = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/courses", {
+            const res = await fetch(`${API_URL}/api/courses`, {
                 headers: { "x-auth-token": token },
             });
             const data = await res.json();
@@ -67,7 +68,7 @@ const AdminDashboard = () => {
         formData.append("description", uploadDesc);
 
         try {
-            const res = await fetch("http://localhost:5000/api/courses/upload", {
+            const res = await fetch(`${API_URL}/api/courses/upload`, {
                 method: "POST",
                 headers: { "x-auth-token": token },
                 body: formData,
@@ -94,7 +95,7 @@ const AdminDashboard = () => {
             return showFlash("Select user and course", "error");
 
         try {
-            const res = await fetch("http://localhost:5000/api/courses/assign", {
+            const res = await fetch(`${API_URL}/api/courses/assign`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

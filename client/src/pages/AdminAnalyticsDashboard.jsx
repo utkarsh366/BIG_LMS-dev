@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { MdPeople, MdSchool, MdTrendingUp, MdAssignment } from "react-icons/md";
+import API_URL from "../config.js";
 
 const AdminAnalyticsDashboard = () => {
     const navigate = useNavigate();
@@ -23,10 +24,10 @@ const AdminAnalyticsDashboard = () => {
     const fetchData = async () => {
         try {
             const [usersRes, coursesRes] = await Promise.all([
-                fetch("http://localhost:5000/api/users", {
+                fetch(`${API_URL}/api/users`, {
                     headers: { "x-auth-token": token },
                 }),
-                fetch("http://localhost:5000/api/courses", {
+                fetch(`${API_URL}/api/courses`, {
                     headers: { "x-auth-token": token },
                 }),
             ]);

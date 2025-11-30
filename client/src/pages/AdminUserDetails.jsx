@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useFlashMessage } from "../utils/useFlashMessage.jsx";
+import API_URL from "../config.js";
 
 const AdminUserDetails = () => {
     const { userId } = useParams();
@@ -19,7 +20,7 @@ const AdminUserDetails = () => {
     const fetchUserDetails = async () => {
         try {
             const res = await fetch(
-                `http://localhost:5000/api/users/${userId}/details`,
+                `${API_URL}/api/users/${userId}/details`,
                 {
                     headers: { "x-auth-token": token },
                 }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useFlashMessage } from "../utils/useFlashMessage.jsx";
+import API_URL from "../config.js";
 
 const MyCoursesPage = () => {
     const [courses, setCourses] = useState([]);
@@ -10,7 +11,7 @@ const MyCoursesPage = () => {
         const fetchCourses = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch("http://localhost:5000/api/users/my-courses", {
+                const response = await fetch(`${API_URL}/api/users/my-courses`, {
                     headers: {
                         "x-auth-token": token,
                     },

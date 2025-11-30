@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import CourseDetails from '../utils/courseDetailsData.jsx';
+import API_URL from "../config.js";
 
 const CourseVideos = () => {
   const { slug, id } = useParams();
@@ -19,7 +20,7 @@ const CourseVideos = () => {
         // Handle new DB courses
         try {
           const token = localStorage.getItem("token");
-          const response = await fetch(`http://localhost:5000/api/courses/${id}`, {
+          const response = await fetch(`${API_URL}/api/courses/${id}`, {
             headers: {
               "x-auth-token": token,
             },

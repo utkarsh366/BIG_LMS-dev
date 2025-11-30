@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import CourseDetails from "../utils/courseDetailsData.jsx";
+import API_URL from "../config.js";
 
 const AdminCourseTable = () => {
     const [selectedCourse, setSelectedCourse] = useState(null);
@@ -12,7 +13,7 @@ const AdminCourseTable = () => {
 
     const fetchCourses = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/courses", {
+            const res = await fetch(`${API_URL}/api/courses`, {
                 headers: { "x-auth-token": token },
             });
             const data = await res.json();

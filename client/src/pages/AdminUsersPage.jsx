@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useFlashMessage } from "../utils/useFlashMessage.jsx";
+import API_URL from "../config.js";
 
 const AdminUsersPage = () => {
     const { showFlash } = useFlashMessage();
@@ -16,7 +17,7 @@ const AdminUsersPage = () => {
 
     const fetchUsers = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/users", {
+            const res = await fetch(`${API_URL}/api/users`, {
                 headers: { "x-auth-token": token },
             });
             const data = await res.json();
@@ -149,8 +150,8 @@ const AdminUsersPage = () => {
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <span
                                                     className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${user.role === "admin"
-                                                            ? "bg-purple-100 text-purple-800"
-                                                            : "bg-blue-100 text-blue-800"
+                                                        ? "bg-purple-100 text-purple-800"
+                                                        : "bg-blue-100 text-blue-800"
                                                         }`}
                                                 >
                                                     {user.role === "admin" ? "Admin" : "Student"}
