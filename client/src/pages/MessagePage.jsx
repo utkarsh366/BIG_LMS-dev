@@ -12,13 +12,13 @@ import womanIcon from "../assets/woman-icon.png";
 import CourseDetails from "../utils/courseDetailsData.jsx";
 
 const MessagePage = () => {
-    const { showFlash } = useFlashMessage();
-    
-      const handleEnroll = () => {
-        showFlash("This feature is not available right now!", "info");
-      };
+  const { showFlash } = useFlashMessage();
+
+  const handleEnroll = () => {
+    showFlash("This feature is not available right now!", "info");
+  };
   return (
-    <div className="flex h-full w-full">
+    <div className="flex flex-col w-full">
       <main className="flex-1 px-6 py-8">
         <div className="w-full max-w-4xl mx-auto">
           {/* -------- Course Group Chats -------- */}

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 
 import PublicLayout from './layouts/PublicLayout';
 import PrivateLayout from './layouts/PrivateLayout';
+import AdminLayout from './layouts/AdminLayout.jsx';
 
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -19,6 +20,11 @@ import Assignments from './pages/AssignmentsPage.jsx';
 import Profile from './pages/ProfilePage.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import MyCoursesPage from './pages/MyCoursesPage.jsx';
+import AdminDashboardNew from './pages/AdminDashboardNew.jsx';
+import AdminCourseTable from './pages/AdminCourseTable.jsx';
+import AdminUsersPage from './pages/AdminUsersPage.jsx';
+import AdminUserDetails from './pages/AdminUserDetails.jsx';
+import AdminAnalyticsDashboard from './pages/AdminAnalyticsDashboard.jsx';
 
 function AppContent() {
   const location = useLocation();
@@ -47,7 +53,6 @@ function AppContent() {
         {/* PRIVATE ROUTES */}
         <Route element={<PrivateLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/my-courses" element={<MyCoursesPage />} />
           <Route path="/explore-course" element={<ExploreCourse />} />
           <Route path="/course-details/:slug" element={<CourseDetails />} />
@@ -56,6 +61,15 @@ function AppContent() {
           <Route path="/assignments" element={<Assignments />} />
           <Route path="/message" element={<MessagePage />} />
           <Route path="/profile" element={<Profile />} />
+        </Route>
+
+        {/* ADMIN ROUTES */}
+        <Route element={<AdminLayout />}>
+          <Route path="/admin-dashboard" element={<AdminAnalyticsDashboard />} />
+          <Route path="/admin-course-management" element={<AdminDashboardNew />} />
+          <Route path="/admin-course-table" element={<AdminCourseTable />} />
+          <Route path="/admin-users" element={<AdminUsersPage />} />
+          <Route path="/admin-user-details/:userId" element={<AdminUserDetails />} />
         </Route>
       </Routes>
     </>

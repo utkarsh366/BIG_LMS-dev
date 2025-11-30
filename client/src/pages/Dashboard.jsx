@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./css/Dashboard.css";
 import { Link, useLocation } from "react-router-dom";
 import "./css/Animated.css";
+import { motion } from "framer-motion";
 import webDevelopment from "../assets/web-development.jpg";
 import dataScience from "../assets/data-science.jpg";
 import graphicDesign from "../assets/graphic-design.jpg";
@@ -15,7 +16,12 @@ import qualityeBadges from "../assets/badges_icons/quality.svg";
 import CourseDetails from "../utils/courseDetailsData.jsx";
 
 const Dashboard = () => {
+  const [user, setUser] = useState(null);
+
   useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser) setUser(storedUser);
+
     const timer = setTimeout(() => {
       const headerEl = document.getElementsByClassName("alert-header");
 
@@ -36,6 +42,23 @@ const Dashboard = () => {
   return (
     <div className="dashboard-container bg-white p-6">
       <main className="main-content">
+        {/* Welcome Section */}
+        {user && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8"
+          >
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+              Hey, {user.name.split(' ')[0]}! 👋
+            </h1>
+            <p className="text-gray-500 text-lg font-medium">
+              {user.role === 'admin' ? 'Administrator' : 'Student Learner'}
+            </p>
+          </motion.div>
+        )}
+
         <header
           className="
           alert-header bg-white 
@@ -48,7 +71,7 @@ const Dashboard = () => {
         "
         >
           <h1 className="text-2xl font-bold text-gray-900">
-            Welcome back, User!
+            Welcome back, {user ? user.name.split(' ')[0] : 'User'}!
           </h1>
 
           <p className="text-gray-600 mt-1">

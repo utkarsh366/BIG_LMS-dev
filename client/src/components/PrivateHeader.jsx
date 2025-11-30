@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import logoIcon from "../assets/logo-icon.png";
 import { useFlashMessage } from "../utils/useFlashMessage.jsx";
 import { CiSearch } from "react-icons/ci";
+import { MdMenu } from "react-icons/md";
 
-const PrivateHeader = () => {
+const PrivateHeader = ({ onMenuClick }) => {
   const [scrolled, setScrolled] = useState(false);
   const { showFlash } = useFlashMessage();
 
@@ -21,13 +22,21 @@ const PrivateHeader = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const [open, setOpen] = useState(false);
-
   return (
-    <header className=" w-full h-[70px] flex items-center justify-between px-6 md:px-12 bg-white :bg-dark border-b border-gray-300 shadow-sm ">
-      <Link to="/dashboard" className="flex items-center">
-        <img src={logoIcon} alt="BIG Language Logo" className="h-12 w-auto" />
-      </Link>
+    <header className="w-full h-[70px] flex items-center justify-between px-6 md:px-12 bg-white border-b border-gray-300 shadow-sm">
+      <div className="flex items-center gap-4">
+        {/* Hamburger Menu */}
+        <button
+          onClick={onMenuClick}
+          className="lg:hidden text-gray-600 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-100"
+        >
+          <MdMenu size={24} />
+        </button>
+
+        <Link to="/dashboard" className="flex items-center">
+          <img src={logoIcon} alt="BIG Language Logo" className="h-12 w-auto" />
+        </Link>
+      </div>
 
       <div className="flex items-center gap-4">
         <div className="hidden md:flex items-center bg-gray-100 dark:bg-slate-200 px-3 py-2 rounded-lg">
@@ -41,7 +50,7 @@ const PrivateHeader = () => {
           </button>
         </div>
 
-        <button className="px-5 py-2 border border-indigo-600 text-indigo-600 rounded-md font-semibold  transition">
+        <button className="px-5 py-2 border border-indigo-600 text-indigo-600 rounded-md font-semibold transition">
           User
         </button>
       </div>

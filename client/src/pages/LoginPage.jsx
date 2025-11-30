@@ -36,7 +36,7 @@ const LoginPage = () => {
         if (data.user.role === "admin") {
           navigate("/admin-dashboard");
         } else {
-          navigate("/my-courses"); // User dashboard
+          navigate("/dashboard"); // User dashboard
         }
       } else {
         showFlash(data.message || "Login failed", "error");
